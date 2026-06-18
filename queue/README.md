@@ -38,6 +38,9 @@ FINAL_LR_FRAC = 0.0
 # Model size
 DEPTH = 6
 DEVICE_BATCH_SIZE = 1
+
+# Reproducibility
+SEED = 42
 ```
 
 Prefix filenames with numbers (`01_depth6.py`, `02_lr_sweep.py`, ...) to

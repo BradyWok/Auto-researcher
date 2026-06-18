@@ -500,15 +500,53 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 DEPTH = 4               # number of transformer layers
 DEVICE_BATCH_SIZE = 1  # per-device batch size (reduce if OOM)
 
+# Reproducibility
+SEED = 42               # torch random seed
+
 # ---------------------------------------------------------------------------
 # Setup: tokenizer, model, optimizer, dataloader
 # ---------------------------------------------------------------------------
 
 t_start = time.time()
-torch.manual_seed(42)
+torch.manual_seed(SEED)
 if torch.cuda.is_available():
-    torch.cuda.manual_seed(42)
+    torch.cuda.manual_seed(SEED)
 torch.set_float32_matmul_precision("high")
+
+# ---------------------------------------------------------------------------
+# Auto-logger: unconditionally append a row to runs.tsv on exit (success or
+# crash), so no run is ever lost to forgetting to log it by hand. Registered
+# via atexit so it fires on normal completion, on the explicit exit(1) "FAIL"
+# path below, and after an unhandled exception unwinds to the top.
+# ---------------------------------------------------------------------------
+import atexit
+
+def _log_run():
+    try:
+        import csv
+        from datetime import datetime
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        dirty = subprocess.call(
+            ["git", "diff", "--quiet"], stderr=subprocess.DEVNULL
+        ) != 0
+        git_hash = f"{commit}+dirty" if dirty else commit
+        config = os.environ.get("QUEUE_CONFIG_NAME", "manual")
+        val_bpb_str = f"{val_bpb:.6f}" if 'val_bpb' in globals() else ""
+        wall_time = f"{time.time() - t_start:.1f}"
+        date = datetime.now().isoformat(timespec="seconds")
+        is_new = not os.path.exists("runs.tsv")
+        with open("runs.tsv", "a", newline="") as f:
+            writer = csv.writer(f, delimiter="\t")
+            if is_new:
+                writer.writerow(["date", "git_hash", "config", "seed", "val_bpb", "wall_time"])
+            writer.writerow([date, git_hash, config, SEED, val_bpb_str, wall_time])
+    except Exception:
+        pass
+
+atexit.register(_log_run)
+import subprocess
 
 # Detect device
 device_type = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
@@ -704,7 +742,7 @@ print(f"num_params_M:     {num_params / 1e6:.1f}")
 print(f"depth:            {DEPTH}")
 
 # Auto-archive run.log to logs/<commit>.log
-import subprocess, shutil as _shutil
+import shutil as _shutil
 sys.stdout.flush()
 try:
     _commit = subprocess.check_output(

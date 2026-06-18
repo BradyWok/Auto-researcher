@@ -51,7 +51,7 @@ for config in "${configs[@]}"; do
   fi
 
   run_log="logs/queue/${base}.log"
-  uv run train.py > "$run_log" 2>&1
+  QUEUE_CONFIG_NAME="$base" uv run train.py > "$run_log" 2>&1
   exit_code=$?
 
   val_bpb=$(grep "^val_bpb:" "$run_log" | awk '{print $2}')

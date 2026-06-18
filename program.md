@@ -63,7 +63,9 @@ grep "^val_bpb:" run.log
 
 ## Logging results
 
-When an experiment is done, log it to `results.tsv` (tab-separated, NOT comma-separated — commas break in descriptions).
+`train.py` automatically appends a row to `runs.tsv` on every single invocation (manual or via `queue.sh`), success or crash — `date`, `git_hash`, `config`, `seed`, `val_bpb`, `wall_time`. This is an unconditional raw ledger: nothing to remember, nothing to judge, every run is captured even if you forget the manual step below or the run crashes unattended.
+
+`results.tsv` is separate and still manual: it's the small, curated table of decisions (keep/discard), not a full run history. When an experiment is done, log it to `results.tsv` (tab-separated, NOT comma-separated — commas break in descriptions).
 
 The TSV has a header row and 5 columns:
 
@@ -92,6 +94,8 @@ d4e5f6g	0.000000	0.0	crash	double model width (OOM)
 For unattended, multi-config sweeps (e.g. overnight), use `./queue.sh` instead of running `train.py` by hand one idea at a time. Drop config snippets in `queue/*.py` (see `queue/README.md` for the format — each file is the full hyperparameter block to test) and run `./queue.sh` from the repo root. It runs every queued config sequentially against the current `train.py` baseline, with no judgment calls of its own.
 
 Rows it produces in `results.tsv` use `commit=uncommitted` and `status=pending` (or `status=crash` for failures) — `queue.sh` never commits or decides keep/discard. After a queue run finishes, triage the `pending` rows yourself (or as the next step of the experiment loop): pick the winners, hand-apply that config to `train.py`, `git commit` it for real, and update its row to `keep` (or `discard` the rest). Full logs for every queued attempt, including crashes and discards, are kept in `logs/queue/<config-name>.log`.
+
+Each queued run also gets its own `runs.tsv` row automatically (see "Logging results" above), with `config` set to the config's filename instead of `manual`.
 
 ## The experiment loop
 
