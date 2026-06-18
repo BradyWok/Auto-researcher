@@ -74,7 +74,7 @@ commit	val_bpb	memory_gb	status	description
 1. git commit hash (short, 7 chars)
 2. val_bpb achieved (e.g. 1.234567) — use 0.000000 for crashes
 3. peak memory in GB, round to .1f (e.g. 12.3 — divide peak_vram_mb by 1024) — use 0.0 for crashes
-4. status: `keep`, `discard`, or `crash`
+4. status: `keep`, `discard`, `crash`, or `pending` (produced by `queue.sh` — not yet triaged, see "Batch/queue mode" below)
 5. short text description of what this experiment tried
 
 Example:
@@ -86,6 +86,12 @@ b2c3d4e	0.993200	44.2	keep	increase LR to 0.04
 c3d4e5f	1.005000	44.0	discard	switch to GeLU activation
 d4e5f6g	0.000000	0.0	crash	double model width (OOM)
 ```
+
+## Batch/queue mode
+
+For unattended, multi-config sweeps (e.g. overnight), use `./queue.sh` instead of running `train.py` by hand one idea at a time. Drop config snippets in `queue/*.py` (see `queue/README.md` for the format — each file is the full hyperparameter block to test) and run `./queue.sh` from the repo root. It runs every queued config sequentially against the current `train.py` baseline, with no judgment calls of its own.
+
+Rows it produces in `results.tsv` use `commit=uncommitted` and `status=pending` (or `status=crash` for failures) — `queue.sh` never commits or decides keep/discard. After a queue run finishes, triage the `pending` rows yourself (or as the next step of the experiment loop): pick the winners, hand-apply that config to `train.py`, `git commit` it for real, and update its row to `keep` (or `discard` the rest). Full logs for every queued attempt, including crashes and discards, are kept in `logs/queue/<config-name>.log`.
 
 ## The experiment loop
 

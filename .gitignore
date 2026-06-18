@@ -10,7 +10,8 @@ wheels/
 .venv
 worktrees/
 results/
-queue/
+queue/*
+!queue/README.md
 
 # Agent prompt files (generated per-session by launchers)
 CLAUDE.md
