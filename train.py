@@ -511,6 +511,8 @@ t_start = time.time()
 torch.manual_seed(SEED)
 if torch.cuda.is_available():
     torch.cuda.manual_seed(SEED)
+elif torch.backends.mps.is_available():
+    torch.mps.manual_seed(SEED)
 torch.set_float32_matmul_precision("high")
 
 # ---------------------------------------------------------------------------
