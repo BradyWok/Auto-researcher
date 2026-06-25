@@ -52,3 +52,4 @@ da69ac2	0.684748	0.0	discard	MATRIX_LR=0.06 — worse (404 steps, 0.685); 0.08 o
 0402f9d	0.693764	0.0	discard	MATRIX_LR=0.10 — worse (370 steps, 0.694); 0.06<0.08>0.10 confirmed optimal
 b54fcd8	0.698933	0.0	discard	WARMDOWN_RATIO=0.6 — worse (347 steps, 0.699); 0.4<0.5>0.6 confirmed optimal
 e065915	0.700889	0.0	discard	EMBEDDING_LR=0.8 — worse (334 steps, 0.701); 0.6 is better for embedding AdamW
+c1a7d03	0.700345	0.0	discard	ADAM_BETAS=(0.8,0.99) — worse (341 steps, 0.700); beta2=0.95 is optimal
