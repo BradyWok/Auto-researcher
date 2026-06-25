@@ -37,3 +37,4 @@ afd6d29	0.807403	0.0	discard	WINDOW_PATTERN=S — slower (135 steps vs 142), mas
 ec703bc	0.725690	0.0	keep	DEVICE_BATCH_SIZE=8 — 245 steps, diminishing returns but still better
 d0b16ab	1.122937	0.0	discard	DEVICE_BATCH_SIZE=16 — MPS stall (40 steps); 4096-token micro-batch too large
 a7a4164	0.834513	0.0	discard	TOTAL_BATCH_SIZE=2^13 — noisier gradients hurt; stalled at step 301
+71036a4	0.865748	0.0	discard	DEPTH=4+batch=8 — stalled (117 steps); DEPTH=3 wins, faster steps = later stalls

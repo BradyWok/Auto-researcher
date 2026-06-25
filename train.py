@@ -493,11 +493,11 @@ SCALAR_LR = 0.5         # learning rate for per-layer scalars (Adam)
 WEIGHT_DECAY = 0.2      # cautious weight decay for Muon
 ADAM_BETAS = (0.8, 0.95) # Adam beta1, beta2
 WARMUP_RATIO = 0.0      # fraction of time budget for LR warmup
-WARMDOWN_RATIO = 0.5    # fraction of time budget for LR warmdown
+WARMDOWN_RATIO = 0.4    # fraction of time budget for LR warmdown — 147/245 at peak LR
 FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
-DEPTH = 4               # number of transformer layers — test depth vs steps tradeoff at batch=8
+DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
 DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
 
 # Reproducibility
