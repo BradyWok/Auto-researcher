@@ -498,7 +498,7 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
 DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
-DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
+DEVICE_BATCH_SIZE = 16 # per-device batch size — test plateau of MPS batch scaling
 
 # Reproducibility
 SEED = 42               # torch random seed

@@ -34,3 +34,4 @@ afd6d29	0.807403	0.0	discard	WINDOW_PATTERN=S — slower (135 steps vs 142), mas
 1727848	0.826916	0.0	discard	ADAM_BETAS=(0.9,0.95) — worse (135 steps); beta1=0.8 faster adaptation wins
 84bafbc	0.768533	0.0	keep	DEVICE_BATCH_SIZE=2 — 182 steps (vs 154), new all-time best 0.769 (prev 0.783)
 4275db1	0.731299	0.0	keep	DEVICE_BATCH_SIZE=4 — 236 steps, massive gain; MPS batch-utilization scaling
+ec703bc	0.725690	0.0	keep	DEVICE_BATCH_SIZE=8 — 245 steps, diminishing returns but still better
