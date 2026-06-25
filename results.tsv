@@ -24,3 +24,4 @@ f0538b0	1.336328	0.0	discard	MPS empty_cache every 20 steps — triggered 990s s
 12a5a87	0.932591	0.0	discard	baseline-stability-check — GPU MPS stall step 0 (267s) + step 79 (906s); hardware issue
 25865de	0.869570	0.0	discard	baseline-no-caffeinate — still 978s MPS stall at step 101; caffeinate confirmed not the cause
 6c0405d	0.995861	0.0	discard	warmdown=0.0 — stall at step 62 before warmdown, no benefit
+237741c	0.797678	0.0	keep	MATRIX_LR=0.08 (2x Muon) — clean 142-step run, marginal improvement over 0.798100
