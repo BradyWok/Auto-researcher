@@ -499,7 +499,7 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
 DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
-MLP_EXPAND = 3          # MLP hidden expansion factor — 3x reduces compute 25% vs 4x, more steps/budget
+MLP_EXPAND = 2          # MLP hidden expansion factor — test 2x vs 3x: more steps at lower capacity
 DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
 
 # Reproducibility
