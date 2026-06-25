@@ -49,3 +49,4 @@ c9edbc1	0.842320	0.0	discard	EMBEDDING_LR=0.4 — stalled at 158 steps (955s); G
 725f1d7	0.675431	0.0	keep	MLP_EXPAND=3 — NEW BEST; 445 clean steps (vs 302), 0.675s/step, massive gain
 f80c7b1	0.693757	0.0	discard	MLP_EXPAND=2 — worse (399 steps, 0.694); 3x is sweet spot, 2x too little capacity
 da69ac2	0.684748	0.0	discard	MATRIX_LR=0.06 — worse (404 steps, 0.685); 0.08 optimal even at 445-step regime
+0402f9d	0.693764	0.0	discard	MATRIX_LR=0.10 — worse (370 steps, 0.694); 0.06<0.08>0.10 confirmed optimal
