@@ -32,3 +32,4 @@ afd6d29	0.807403	0.0	discard	WINDOW_PATTERN=S — slower (135 steps vs 142), mas
 7d936cd	0.792809	0.0	keep	DEPTH=3 — 154 steps (vs 142), cleaner convergence on simpler model
 91ebd5f	0.811135	0.0	discard	WARMDOWN_RATIO=0.3 — worse (139 steps, 0.811); longer warmdown needed for settling
 1727848	0.826916	0.0	discard	ADAM_BETAS=(0.9,0.95) — worse (135 steps); beta1=0.8 faster adaptation wins
+84bafbc	0.768533	0.0	keep	DEVICE_BATCH_SIZE=2 — 182 steps (vs 154), new all-time best 0.769 (prev 0.783)
