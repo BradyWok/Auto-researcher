@@ -41,6 +41,7 @@ class GPTConfig:
     n_head: int = 6
     n_kv_head: int = 6
     n_embd: int = 768
+    mlp_expand: int = 4
     window_pattern: str = "SSSL"
 
 
@@ -122,8 +123,8 @@ class CausalSelfAttention(nn.Module):
 class MLP(nn.Module):
     def __init__(self, config):
         super().__init__()
-        self.c_fc = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)
-        self.c_proj = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)
+        self.c_fc = nn.Linear(config.n_embd, config.mlp_expand * config.n_embd, bias=False)
+        self.c_proj = nn.Linear(config.mlp_expand * config.n_embd, config.n_embd, bias=False)
 
     def forward(self, x):
         x = self.c_fc(x)
@@ -486,7 +487,7 @@ WINDOW_PATTERN = "L"    # sliding window pattern: L=full, S=half context
 
 # Optimization
 TOTAL_BATCH_SIZE = 2**14 # ~16K tokens per optimizer step
-EMBEDDING_LR = 0.4      # learning rate for token embeddings (Adam) — effective 0.693 (×1.732 scale)
+EMBEDDING_LR = 0.6      # learning rate for token embeddings (Adam)
 UNEMBEDDING_LR = 0.004  # learning rate for lm_head (Adam)
 MATRIX_LR = 0.08        # learning rate for matrix parameters (Muon) — 2x for faster convergence
 SCALAR_LR = 0.5         # learning rate for per-layer scalars (Adam)
@@ -498,6 +499,7 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
 DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
+MLP_EXPAND = 3          # MLP hidden expansion factor — 3x reduces compute 25% vs 4x, more steps/budget
 DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
 
 # Reproducibility
@@ -576,7 +578,7 @@ def build_model_config(depth):
     return GPTConfig(
         sequence_len=MAX_SEQ_LEN, vocab_size=vocab_size,
         n_layer=depth, n_head=num_heads, n_kv_head=num_heads, n_embd=model_dim,
-        window_pattern=WINDOW_PATTERN,
+        mlp_expand=MLP_EXPAND, window_pattern=WINDOW_PATTERN,
     )
 
 config = build_model_config(DEPTH)

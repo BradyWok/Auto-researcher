@@ -45,3 +45,4 @@ f7223d3	0.884845	0.0	discard	FINAL_LR_FRAC=0.05 — stalled at step 107, GPU sti
 599ca92	0.719949	0.0	keep	ns_steps=3 (from 5) — NEW BEST; faster NS gives 302 steps vs 245, ~24% more optimizer steps
 5791881	0.825721	0.0	discard	ns_steps=2 — worse (202 steps, 928s stall); orthogonalization quality matters more
 608cc88	0.736935	0.0	discard	WARMDOWN_RATIO=0.4 — worse (292 steps, 0.737 vs 0.720); 0.5 warmdown wins
+c9edbc1	0.842320	0.0	discard	EMBEDDING_LR=0.4 — stalled at 158 steps (955s); GPU too degraded to evaluate fairly
