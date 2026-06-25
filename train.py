@@ -485,7 +485,7 @@ HEAD_DIM = 128          # target head dimension for attention
 WINDOW_PATTERN = "L"    # sliding window pattern: L=full, S=half context
 
 # Optimization
-TOTAL_BATCH_SIZE = 2**14 # ~16K tokens per optimizer step
+TOTAL_BATCH_SIZE = 2**13 # ~8K tokens per optimizer step — halve to double optimizer steps
 EMBEDDING_LR = 0.6      # learning rate for token embeddings (Adam)
 UNEMBEDDING_LR = 0.004  # learning rate for lm_head (Adam)
 MATRIX_LR = 0.08        # learning rate for matrix parameters (Muon) — 2x for faster convergence
@@ -498,7 +498,7 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
 DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
-DEVICE_BATCH_SIZE = 16 # per-device batch size — test plateau of MPS batch scaling
+DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
 
 # Reproducibility
 SEED = 42               # torch random seed
