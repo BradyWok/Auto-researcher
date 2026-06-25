@@ -47,3 +47,4 @@ f7223d3	0.884845	0.0	discard	FINAL_LR_FRAC=0.05 — stalled at step 107, GPU sti
 608cc88	0.736935	0.0	discard	WARMDOWN_RATIO=0.4 — worse (292 steps, 0.737 vs 0.720); 0.5 warmdown wins
 c9edbc1	0.842320	0.0	discard	EMBEDDING_LR=0.4 — stalled at 158 steps (955s); GPU too degraded to evaluate fairly
 725f1d7	0.675431	0.0	keep	MLP_EXPAND=3 — NEW BEST; 445 clean steps (vs 302), 0.675s/step, massive gain
+f80c7b1	0.693757	0.0	discard	MLP_EXPAND=2 — worse (399 steps, 0.694); 3x is sweet spot, 2x too little capacity

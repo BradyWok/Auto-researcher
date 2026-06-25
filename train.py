@@ -489,7 +489,7 @@ WINDOW_PATTERN = "L"    # sliding window pattern: L=full, S=half context
 TOTAL_BATCH_SIZE = 2**14 # ~16K tokens per optimizer step
 EMBEDDING_LR = 0.6      # learning rate for token embeddings (Adam)
 UNEMBEDDING_LR = 0.004  # learning rate for lm_head (Adam)
-MATRIX_LR = 0.08        # learning rate for matrix parameters (Muon) — 2x for faster convergence
+MATRIX_LR = 0.06        # learning rate for matrix parameters (Muon) — LR scaled for 445 steps (~0.08×√245/445)
 SCALAR_LR = 0.5         # learning rate for per-layer scalars (Adam)
 WEIGHT_DECAY = 0.2      # cautious weight decay for Muon
 ADAM_BETAS = (0.8, 0.95) # Adam beta1, beta2
@@ -499,7 +499,7 @@ FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
 # Model size
 DEPTH = 3               # number of transformer layers — fewer layers, ~25% faster, ~189 steps/budget
-MLP_EXPAND = 2          # MLP hidden expansion factor — test 2x vs 3x: more steps at lower capacity
+MLP_EXPAND = 3          # MLP hidden expansion factor — 3x reduces compute 25% vs 4x, more steps/budget
 DEVICE_BATCH_SIZE = 8  # per-device batch size — continue MPS batch scaling
 
 # Reproducibility
