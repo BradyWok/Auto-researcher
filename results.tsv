@@ -21,3 +21,4 @@ uncommitted	0.810188	0.0	pending	noise_sweep seed=10
 cca5df5	0.991219	0.0	discard	batch_size=2^13 — MPS memory stalls killed run (99 steps, 293s GC stall)
 02dd44e	1.120712	0.0	discard	warmdown_ratio=0.2 — MPS 1010s stall at step 39, only 40 steps
 f0538b0	1.336328	0.0	discard	MPS empty_cache every 20 steps — triggered 990s stall at step 21
+12a5a87	0.932591	0.0	discard	baseline-stability-check — GPU MPS stall step 0 (267s) + step 79 (906s); hardware issue
