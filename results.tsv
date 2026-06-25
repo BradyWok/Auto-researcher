@@ -41,3 +41,4 @@ a7a4164	0.834513	0.0	discard	TOTAL_BATCH_SIZE=2^13 — noisier gradients hurt; s
 82c92ce	1.423405	0.0	discard	WARMDOWN_RATIO=0.4 — MPS stall at step 15, GPU state degraded after batch=16
 4d44ef4	0.767174	0.0	discard	MATRIX_LR=0.04 — worse (219 steps, stall); 0.08 is better Muon LR at batch=8
 7e8ae8c	0.795260	0.0	discard	Muon momentum step/200 — stalled at 204 steps; GPU degraded, can't evaluate
+f7223d3	0.884845	0.0	discard	FINAL_LR_FRAC=0.05 — stalled at step 107, GPU still degraded; can't evaluate
