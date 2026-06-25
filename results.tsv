@@ -29,3 +29,4 @@ f0538b0	1.336328	0.0	discard	MPS empty_cache every 20 steps — triggered 990s s
 367f63c	0.946603	0.0	discard	MATRIX_LR=0.12 — worse on stalled run (80 steps), 0.12 hurts vs 0.08
 afd6d29	0.807403	0.0	discard	WINDOW_PATTERN=S — slower (135 steps vs 142), masked SDPA kills optimized kernel
 7fc204a	0.824857	0.0	discard	WEIGHT_DECAY=0.01 — 128 steps (slower per step), no benefit over 0.2
+7d936cd	0.792809	0.0	keep	DEPTH=3 — 154 steps (vs 142), cleaner convergence on simpler model
