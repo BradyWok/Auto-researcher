@@ -708,6 +708,10 @@ while True:
     elif (step + 1) % 5000 == 0:
         gc.collect()
 
+    # MPS memory management: periodic cache flush prevents fragmentation stalls
+    if device_type == "mps" and step % 20 == 0:
+        torch.mps.empty_cache()
+
     step += 1
 
     # Time's up — but only stop after warmup steps so we don't count compilation
