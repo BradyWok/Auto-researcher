@@ -1,3 +1,21 @@
 commit	val_bpb	memory_gb	status	description
 39d586d	0.798100	0.0	keep	baseline — depth=4, embd=256, 2 heads, 7.3M params, TinyStories
 uncommitted	2.403592	0.0	discard	tied embeddings (wte=lm_head weight) — LR asymmetry breaks training
+uncommitted	0.800200	0.0	pending	config=baseline, seed=1
+uncommitted	0.887516	0.0	pending	config=baseline, seed=2
+uncommitted	0.891461	0.0	pending	config=baseline, seed=3
+uncommitted	0.873131	0.0	pending	config=baseline, seed=42 (determinism check, run 1/2)
+uncommitted	0.837047	0.0	pending	config=baseline, seed=42 (determinism check, run 2/2)
+uncommitted	0.788541	0.0	pending	config=baseline, seed=42 (post mps-seed-fix determinism check, run 1/2)
+uncommitted	0.864933	0.0	pending	config=baseline, seed=42 (post mps-seed-fix determinism check, run 2/2)
+uncommitted	0.793382	0.0	pending	noise_sweep seed=1
+uncommitted	0.864155	0.0	pending	noise_sweep seed=2
+uncommitted	0.825801	0.0	pending	noise_sweep seed=3
+uncommitted	0.805974	0.0	pending	noise_sweep seed=4
+uncommitted	0.826231	0.0	pending	noise_sweep seed=5
+uncommitted	0.809784	0.0	pending	noise_sweep seed=6
+uncommitted	0.787086	0.0	pending	noise_sweep seed=7
+uncommitted	0.823709	0.0	pending	noise_sweep seed=8
+uncommitted	0.809029	0.0	pending	noise_sweep seed=9
+uncommitted	0.810188	0.0	pending	noise_sweep seed=10
+cca5df5	0.991219	0.0	discard	batch_size=2^13 — MPS memory stalls killed run (99 steps, 293s GC stall)
